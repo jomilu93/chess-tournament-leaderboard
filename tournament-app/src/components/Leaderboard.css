@@ -1,0 +1,244 @@
+.leaderboard-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.leaderboard h2 {
+  margin: 0;
+  color: #333;
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid #667eea;
+  width: 100%;
+  letter-spacing: -0.5px;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.leaderboard table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.leaderboard thead {
+  background: #f8f9fa;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.leaderboard th {
+  padding: 0.75rem 0.5rem;
+  text-align: left;
+  font-weight: 600;
+  color: #555;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.leaderboard th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.leaderboard th.sortable:hover {
+  background-color: #e9ecef;
+}
+
+.leaderboard tbody tr {
+  border-bottom: 1px solid #e9ecef;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.leaderboard tbody tr:hover {
+  background-color: #f1f3f5;
+}
+
+.leaderboard tbody tr.selected {
+  background-color: #e7f5ff;
+  font-weight: 500;
+}
+
+/* Highlight top 3 players */
+.leaderboard tbody tr.top-three {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+}
+
+.leaderboard tbody tr.top-three:hover {
+  background-color: #ffe69c;
+}
+
+/* Highlight high win rate players (>80%) */
+.leaderboard tbody tr.high-winrate {
+  background-color: #d4edda;
+  border-left: 4px solid #28a745;
+}
+
+.leaderboard tbody tr.high-winrate:hover {
+  background-color: #c3e6cb;
+}
+
+/* Pinned players styling */
+.leaderboard tbody tr.pinned {
+  background-color: #e7e8ff;
+  border-left: 4px solid #667eea;
+  font-weight: 600;
+}
+
+.leaderboard tbody tr.pinned:hover {
+  background-color: #d7d9ff;
+}
+
+/* Override when selected */
+.leaderboard tbody tr.selected {
+  background-color: #cfe2ff !important;
+  border-left: 4px solid #0d6efd !important;
+}
+
+.leaderboard td {
+  padding: 0.75rem 0.5rem;
+}
+
+.rank-cell {
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.player-name {
+  font-weight: 500;
+  color: #495057;
+}
+
+.model-cell {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-style: italic;
+}
+
+/* Pin button styling */
+.pin-col {
+  width: 40px;
+  text-align: center;
+}
+
+.pin-cell {
+  text-align: center;
+  width: 40px;
+}
+
+.pin-button {
+  background: transparent;
+  border: 2px solid #dee2e6;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.pin-button:hover {
+  background: #f8f9fa;
+  border-color: #667eea;
+  transform: scale(1.1);
+}
+
+.pin-button.pinned {
+  background: #667eea;
+  border-color: #667eea;
+  color: white;
+}
+
+/* Prompt button styling */
+.prompt-cell {
+  text-align: center;
+  width: 50px;
+}
+
+.prompt-button {
+  background: transparent;
+  border: 2px solid #dee2e6;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.prompt-button:hover {
+  background: #667eea;
+  border-color: #667eea;
+  transform: scale(1.1);
+  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+}
+
+.win-cell {
+  color: #28a745;
+  font-weight: 600;
+}
+
+.draw-cell {
+  color: #ffc107;
+  font-weight: 600;
+}
+
+.loss-cell {
+  color: #dc3545;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .leaderboard table {
+    font-size: 0.85rem;
+  }
+
+  .leaderboard th,
+  .leaderboard td {
+    padding: 0.5rem 0.25rem;
+  }
+
+  .leaderboard th {
+    font-size: 0.8rem;
+  }
+
+  .rank-cell {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .table-container {
+    font-size: 0.75rem;
+  }
+
+  .leaderboard th,
+  .leaderboard td {
+    padding: 0.4rem 0.2rem;
+  }
+}

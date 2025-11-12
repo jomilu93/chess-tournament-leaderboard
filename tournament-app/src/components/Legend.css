@@ -1,0 +1,70 @@
+.legend {
+  background: #f8f9fa;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  flex-shrink: 0;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #6c757d;
+  white-space: nowrap;
+}
+
+.legend-box {
+  width: 24px;
+  height: 16px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legend-box.top-three {
+  background-color: #fff3cd;
+  border-left: 3px solid #ffc107;
+}
+
+.legend-box.high-winrate {
+  background-color: #d4edda;
+  border-left: 3px solid #28a745;
+}
+
+.legend-box.pinned {
+  background-color: #e7e8ff;
+  border-left: 3px solid #667eea;
+}
+
+.legend-icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .legend {
+    padding: 0.75rem;
+  }
+
+  .legend-item {
+    font-size: 0.85rem;
+  }
+
+  .legend-box {
+    width: 30px;
+    height: 20px;
+  }
+}
